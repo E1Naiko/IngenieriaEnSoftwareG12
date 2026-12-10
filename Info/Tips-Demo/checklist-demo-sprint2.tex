@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{enumitem,tabularx,booktabs,fancyhdr}
+
+\setlist[itemize]{leftmargin=1.7em,itemsep=4pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Grupo 12 — Checklist de demo}
+\rhead{\small 20/11/2026}
+\cfoot{\thepage}
+
+\newcommand{\checkitem}{\item[\texttt{[ ]}]}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Checklist de la demo Sprint 2}\\[3pt]
+{\large Viernes 20 de noviembre de 2026}
+\end{center}
+
+\section*{T--30 minutos: preparar entorno}
+\begin{itemize}
+\checkitem Backend levantado y \texttt{/api/ping/} responde.
+\checkitem Frontend levantado en su puerto habitual.
+\checkitem Conexión a internet probada, o plan SQLite listo.
+\checkitem Base confirmada como DESARROLLO con \texttt{python manage.py revisar\_db}.
+\checkitem Migraciones aplicadas: \texttt{python manage.py migrate}.
+\checkitem Los datos necesarios para la demo están cargados y probados.
+\checkitem Dos ventanas o perfiles de repartidor preparados para la reasignación.
+\checkitem Los tokens de Valentina, Marcos y Bruno anotados en papel.
+\checkitem Ninguna credencial ni información sensible visible en pantalla.
+\checkitem Login coordinador y repartidor probados antes de sentarse con el cliente.
+\end{itemize}
+
+\section*{T--15 minutos: preparar pantalla y equipo}
+\begin{itemize}
+\checkitem Zoom del navegador al 110--125\%.
+\checkitem Pestañas, chats y notificaciones cerrados o en ``No molestar''.
+\checkitem Pestañas de cada escena abiertas en el estado inicial correcto.
+\checkitem Ventana normal e incógnito diferenciadas e identificadas.
+\checkitem Cronómetro disponible y visible.
+\checkitem Guion impreso para el presentador.
+\checkitem Tabla de tokens impresa y guardada físicamente.
+\checkitem Capturas numeradas de respaldo preparadas.
+\checkitem Plan B ensayado una vez.
+\checkitem Plan C disponible si no hay red ni servidores.
+\end{itemize}
+
+\section*{Recorrido del cronómetro}
+\begin{itemize}
+\checkitem 0--2 min — Apertura y presentación del equipo.
+\checkitem 2--6 min — Buscadores de paquetes y comercios (#41/#42).
+\checkitem 6--9 min — Disponibilidad del repartidor (#22).
+\checkitem 9--15 min — Cancelar y tomar por reasignar; bloquear concurrencia (#36).
+\checkitem 15--18 min — Editar repartidor y dato duplicado (#39).
+\checkitem 18--21 min — Recuperar token y probar DNI inexistente (#29).
+\checkitem 21--23 min — Entrega sin DNI, DNI incorrecto y DNI correcto (#23).
+\checkitem 23--25 min — Baja de repartidor y token inválido (#38).
+\checkitem 25--26 min — Cierre: entregado, próximo paso y calidad.
+\checkitem 26--30 min — Preguntas y cierre.
+\checkitem Cronometrista avisa a los 24 minutos.
+\end{itemize}
+
+\section*{Durante las escenas críticas}
+\begin{itemize}
+\checkitem Buscadores: mayúsculas/tildes, estado, sin asignar y resultado vacío.
+\checkitem Disponibilidad: comprobar que el repartidor desaparece de la flota disponible.
+\checkitem Reasignación: cancelar, aparecer en lista, aceptar y probar el 409 si hay tiempo.
+\checkitem Edición: mostrar token en gris y rechazar DNI duplicado.
+\checkitem Recuperar token: DNI registrado devuelve token; DNI inventado devuelve ``Datos incorrectos''.
+\checkitem Entrega: vacío rechazado, DNI ajeno rechazado y DNI correcto aceptado.
+\checkitem Baja: cancelar el modal una vez; luego confirmar y probar el token.
+\end{itemize}
+
+\section*{Antes de cerrar}
+\begin{itemize}
+\checkitem Resumir qué quedó entregado y demostrable.
+\checkitem Indicar explícitamente cuál es el próximo paso.
+\checkitem Mencionar que el backend supera 260 tests y que el frontend compila sin errores.
+\checkitem Dar oportunidad a todos los integrantes de participar.
+\checkitem Pasar a preguntas o retrospectiva según el cronograma.
+\end{itemize}
+
+\begin{center}
+\textbf{Regla final:} no probar por primera vez en vivo lo que ya puede ensayarse fuera.
+\end{center}
+
+\end{document}

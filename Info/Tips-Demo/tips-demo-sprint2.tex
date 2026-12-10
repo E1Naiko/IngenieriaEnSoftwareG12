@@ -1,0 +1,130 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,top=1.25cm,bottom=1.25cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{enumitem,xcolor,tabularx,array,booktabs,fancyhdr}
+
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{gris}{HTML}{4F4F4F}
+\definecolor{verde}{HTML}{2E7D32}
+\definecolor{rojo}{HTML}{B71C1C}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3pt}{2pt}{\large\bfseries\color{azul}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2pt}{1pt}{\normalsize\bfseries}}
+\makeatother
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Grupo 12 — Preparación de demo}
+\rhead{\small 20/11/2026}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+\catcode35=12
+
+\begin{center}
+{\LARGE\bfseries\color{azul} Demo Sprint 2 — Apunte oficial de la cátedra}\\[3pt]
+{\large Viernes 20 de noviembre de 2026 — Grupo 12}
+\end{center}
+
+\section*{Requisitos principales}
+\begin{itemize}
+  \item Máximo \textbf{30 minutos}: presentar el circuito completo y reservar tiempo para preguntas.
+  \item La demo se realiza frente al cliente: Ariel o Rocío. Deben estar presentes todos los integrantes.
+  \item Empieza exactamente a la hora asignada en el archivo de horarios.
+  \item Al finalizar se realizan \textbf{10 minutos de retrospectiva}.
+  \item Elegir pocas escenas que funcionen bien y ensayar antes.
+  \item El cronometrista avisa a los \textbf{24 minutos}.
+\end{itemize}
+
+\section*{Roles}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.30\textwidth} X}
+\toprule
+Rol & Responsabilidad\\
+\midrule
+Presentador/a & Abre, explica el recorrido y cierra.\\
+Operador/a coordinador & Maneja buscadores, disponibilidad, edición y baja.\\
+Operador/a repartidor A & Disponibilidad, cancelación, recuperación y entrega.\\
+Operador/a repartidor B & Segunda sesión y escena de concurrencia 409.\\
+Datos y tokens & Conoce las credenciales y conserva los tokens actuales.\\
+Cronometrista & Controla 24 minutos de contenido y el cierre.\\
+Narrador/a & Cuenta entregado, próximos pasos y retrospectiva.\\
+\bottomrule
+\end{tabularx}
+
+\section*{Preparación — 30 minutos antes}
+\begin{enumerate}
+  \item Activar el entorno virtual desde \texttt{backend/} y confirmar que \texttt{revisar_db} apunta a desarrollo.
+  \item Ejecutar \texttt{python manage.py migrate} y verificar los datos y estados que se usarán en cada escena.
+  \item Crear o confirmar el superusuario del coordinador y guardar sus credenciales en papel.
+  \item Tener anotados los tokens y las credenciales actuales que se usarán en la demo.
+  \item Levantar backend y frontend; confirmar que \texttt{/api/ping/} responde.
+  \item Preparar dos navegadores para la escena de reasignación y verificar ambos logins una vez.
+  \item Configurar zoom al 110--125\%, cerrar chats y notificaciones, y tener el cronómetro visible.
+\end{enumerate}
+
+\section*{Datos de prueba}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.27\textwidth} X}
+\toprule
+Dato & Uso\\
+\midrule
+SRFR-DEMO0002 & Pedido estrella para entrega con DNI.\\
+Julián Fernández & Destinatario; DNI \texttt{35666777}.\\
+35.666.777 & DNI correcto con formato de puntos.\\
+11111111 & DNI incorrecto para demostrar rechazo.\\
+gomez / en camino / zzz & Buscador de paquetes.\\
+221-555-01 / espiga & Buscador de comercios.\\
+Bruno Sosa & Repartidor para la baja.\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section*{Guion minuto a minuto — Plan A}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.11\textwidth} X p{0.25\textwidth}}
+\toprule
+Min & Escena / acción & Frase guía\\
+\midrule
+0--2 & Apertura y presentación del equipo. & Circuito completo: coordinador, repartidor, reasignación y entrega.\\
+2--6 & Buscadores #41/#42: gomez, en camino, zzz y comercios. & Buscar tiene que ser instantáneo.\\
+6--9 & Disponibilidad #22: disponible/no disponible y cambio en la flota. & El estado afecta una posibilidad real de asignación.\\
+9--15 & Reasignación #36: cancelar, aceptar y probar el 409 si hay tiempo. & El pedido no puede quedar en dos manos.\\
+15--18 & Edición #39: mostrar token gris y DNI duplicado rechazado. & El token no se cambia desde administración.\\
+18--21 & Recuperar token #29: DNI registrado e inventado. & El repartidor recupera su acceso.\\
+21--23 & Entrega con DNI #23: vacío, incorrecto y correcto. & La entrega se valida, no solo se registra.\\
+23--25 & Baja #38: cancelar modal, confirmar baja y probar token. & La baja conserva historial e invalida el acceso.\\
+25--26 & Cierre: entregado, próximo paso y calidad. & Resumir sin improvisar.\\
+26--30 & Preguntas y/o retrospectiva. & Respuestas breves y honestas.\\
+\bottomrule
+\end{tabularx}
+
+\section*{Escena crítica: entrega con DNI #23}
+\begin{enumerate}
+  \item Abrir el pedido \texttt{SRFR-DEMO0002}; si está asignado, marcarlo primero como En camino.
+  \item Tocar Marcar como Entregado: el campo DNI del receptor aparece y la foto es opcional.
+  \item Confirmar vacío: el pedido sigue En camino y aparece el mensaje exacto de la historia.
+  \item Probar \texttt{11111111}: debe rechazar y mostrar el DNI esperado \texttt{35666777}.
+  \item Probar \texttt{35.666.777}: entrega validada y pedido pasa a Entregado.
+\end{enumerate}
+
+\section*{Escenas rápidas}
+\textbf{Reasignación #36:} Valentina cancela; Marcos abre Pedidos por Reasignar y acepta. Si alcanza, preparar dos sesiones y aceptar casi a la vez para mostrar el 409.
+
+\textbf{Baja #38:} abrir Administrar repartidores, cancelar el modal una vez, volver a abrir y confirmar. Probar el token: debe indicar que el repartidor no está habilitado.
+
+\textbf{Contingencia:} con un navegador logueado mostrar buscadores, reasignación disponible, edición, entrega sin DNI/incorrecta y baja. Sin servidores ni red, usar capturas numeradas.
+
+\section*{Cierre y retrospectiva}
+\textbf{Entregado:} #23 DNI, #38 baja, #41/#42 buscadores, #22 disponibilidad, #36 reasignación, #39 edición y #29 recuperación. El backend tiene 260 tests y el frontend compila sin errores.
+
+\textbf{Después:} revisar y dejar una copia estable de los datos usados. Reservar 10 minutos para hechos, mejoras y acciones con responsable.
+
+\vfill
+\begin{center}\textbf{Regla:} ensayar antes; no probar una función por primera vez frente al cliente.\end{center}
+
+\end{document}
